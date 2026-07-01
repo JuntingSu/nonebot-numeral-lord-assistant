@@ -20,6 +20,7 @@ async def test_get_map_list():
 
 @pytest.mark.asyncio
 async def test_get_map_detail_exists():
+    svc.add_map_data(1, {"title": "Test Map", "author": "tester", "length": 5, "width": 3, "player_num": 2, "battlefield": []})
     """获取存在的地图详情."""
     svc = MapService()
     detail = await svc.get_map_detail(map_id=1)
@@ -158,3 +159,15 @@ async def test_search_maps_special_chars_keyword():
     svc = MapService()
     results = await svc.search_maps(keyword="!@#$%^&*()")
     assert isinstance(results, list)
+@pytest.mark.asyncio
+async def test_get_map_detail_exists():
+    """获取存在的地图详情。"""
+    svc = MapService()
+    svc.add_map_data(1, {"title": "Test Map", "author": "tester",
+                         "length": 5, "width": 3, "player_num": 2,
+                         "battlefield": []})
+    detail = await svc.get_map_detail(map_id=1)
+    assert detail is not None
+    assert "battlefield" in detail or "player_list" in detail
+    assert "title" in detail
+    assert "author" in detail

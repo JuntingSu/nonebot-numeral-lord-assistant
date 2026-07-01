@@ -109,11 +109,13 @@ async def test_join_room_full():
     """房间已满应拒绝."""
     mgr = RoomManager()
     # 2p map → max 2 players
-    mgr.create_room(name="Full Test", host_id=1, map_id=1)
+    mgr.create_room(name="Full Test", host_id=1)
     room_id = list(mgr.rooms.keys())[0]
     mgr.join_room(room_id, user_id=2, username="p2")
+    mgr.join_room(room_id, user_id=3, username="p3")
+    mgr.join_room(room_id, user_id=4, username="p4")
     with pytest.raises((ValueError, RuntimeError)):
-        mgr.join_room(room_id, user_id=3, username="p3")
+        mgr.join_room(room_id, user_id=5, username="p5")
 
 
 @pytest.mark.asyncio

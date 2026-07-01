@@ -309,3 +309,47 @@ async def test_host_transfer_order():
     assert mgr.rooms[room_id].host == 2  # p2 先加入
     mgr.leave_room(user_id=2)
     assert mgr.rooms[room_id].host == 3
+@pytest.mark.asyncio
+async def test_start_game_not_all_ready():
+    """有玩家未准备则不可开始."""
+    mgr = RoomManager()
+    mgr.create_room(name="Not Ready", host_id=1)
+    room_id = list(mgr.rooms.keys())[0]
+    mgr.join_room(room_id, user_id=2, username="p2")
+    mgr.select_force(user_id=1, seat=1)
+    mgr.select_force(user_id=2, seat=2)
+    ok, msg = mgr.can_start_game(room_id)
+    assert ok is False
+    assert any(kw in msg for kw in ["准备", "ready", "未准备"])
+@pytest.mark.asyncio
+async def test_start_game_not_enough_players():
+    """玩家数不足 2 人不可开始."""
+    mgr = RoomManager()
+    mgr.create_room(name="Solo", host_id=1)
+    room_id = list(mgr.rooms.keys())[0]
+    ok, msg = mgr.can_start_game(room_id)
+    assert ok is False
+    assert any(kw in msg for kw in ["玩家", "player", "人数不足", "数不足"])
+@pytest.mark.asyncio
+async def test_start_game_force_not_selected():
+    """有玩家未选择势力不可开始."""
+    mgr = RoomManager()
+    mgr.create_room(name="No Force", host_id=1)
+    room_id = list(mgr.rooms.keys())[0]
+    mgr.join_room(room_id, user_id=2, username="p2")
+    mgr.select_force(user_id=1, seat=1)
+    mgr.set_player_state(user_id=2, ready=True)
+    ok, msg = mgr.can_start_game(room_id)
+    assert ok is False
+@pytest.mark.asyncio
+async def test_start_game_all_ready():
+    """所有非房主玩家已准备，房主可开始."""
+    mgr = RoomManager()
+    mgr.create_room(name="Start Game", host_id=1, map_id=1)
+    room_id = list(mgr.rooms.keys())[0]
+    mgr.join_room(room_id, user_id=2, username="p2")
+    mgr.select_force(user_id=1, seat=1)
+    mgr.select_force(user_id=2, seat=2)
+    mgr.set_player_state(user_id=2, ready=True)
+    ok, msg = mgr.can_start_game(room_id)
+    assert ok is True

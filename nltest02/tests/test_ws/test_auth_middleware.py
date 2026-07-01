@@ -123,8 +123,10 @@ async def test_error_code_room_full():
     mgr.create_room(name="Full Check", host_id=1)
     room_id = list(mgr.rooms.keys())[0]
     mgr.join_room(room_id, user_id=2, username="p2")
+    mgr.join_room(room_id, user_id=3, username="p3")
+    mgr.join_room(room_id, user_id=4, username="p4")
     with pytest.raises((ValueError, RuntimeError)):
-        mgr.join_room(room_id, user_id=3, username="p3")
+        mgr.join_room(room_id, user_id=5, username="p5")
 
 
 @pytest.mark.asyncio
@@ -424,8 +426,10 @@ async def test_error_code_room_full():
     mgr.create_room(name="Full Check", host_id=1)
     room_id = list(mgr.rooms.keys())[0]
     mgr.join_room(room_id, user_id=2, username="p2")
+    mgr.join_room(room_id, user_id=3, username="p3")
+    mgr.join_room(room_id, user_id=4, username="p4")
     with pytest.raises((ValueError, RuntimeError)):
-        mgr.join_room(room_id, user_id=3, username="p3")
+        mgr.join_room(room_id, user_id=5, username="p5")
 
 
 @pytest.mark.asyncio
