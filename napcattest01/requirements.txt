@@ -1,0 +1,26 @@
+# nonebot2 框架
+nonebot2>=2.5.0
+
+# OneBot v11 适配器 (go-cqhttp / NapCatQQ 等)
+nonebot-adapter-onebot>=2.4.6
+
+# WebSocket 驱动 (NoneBot 默认使用 FastAPI + WebSocket)
+uvicorn>=0.24.0
+fastapi>=0.104.1
+websockets>=11.0.3
+
+# 图片生成 - 六边形网格预览
+Pillow>=12.3.0
+
+# 数值运算 (draw.py 中用到 sqrt/log10)
+numpy>=2.4.6
+
+# 数据模型 - nonebot2 和 mapeditor 共用
+pydantic>=2.13.4
+
+# ──────────────────────────────────────────────────
+# 注意：该项目还依赖一个本地包 mapeditor，需要从以下路径安装：
+#   pip install -e D:\DATA\things\NumeralLordEverything\numeral-lord-mapeditor
+# 或者将 mapeditor 目录复制到项目目录后：
+#   pip install -e ./mapeditor
+# ──────────────────────────────────────────────────
